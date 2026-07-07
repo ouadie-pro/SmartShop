@@ -34,5 +34,5 @@ function renderButton($attrs = []) {
         return "<a href=\"$href\" class=\"$classes\" $attributes>{$iconHtml}{$label}</a>";
     }
 
-    return "<button class=\"$classes\" $attributes>{$iconHtml}{$label}</button>";
+    return "<button type=\"button\" class=\"$classes\" $attributes>{$iconHtml}{$label}</button>";
 }

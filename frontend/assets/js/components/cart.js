@@ -22,8 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
             .map(
                 (item) => `
             <div class="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-100 cart-item" data-id="${item.id}">
-                <div class="w-20 h-20 bg-gradient-to-br from-indigo-50 to-emerald-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <i data-lucide="${item.icon || 'package'}" class="w-8 h-8 text-indigo-600"></i>
+                <div class="w-20 h-20 bg-gradient-to-br from-primary-50 to-secondary-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="${item.icon || 'package'}" class="w-8 h-8 text-primary-600"></i>
                 </div>
                 <div class="flex-1 min-w-0">
                     <h4 class="font-semibold text-gray-900 truncate">${item.name}</h4>

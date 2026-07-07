@@ -91,16 +91,16 @@
             </div>
 
             <div class="flex items-center gap-1 sm:gap-2">
-                <button id="search-toggle" class="md:hidden p-2.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200">
+                <button id="search-toggle" class="md:hidden p-2.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200" aria-label="Toggle search">
                     <i data-lucide="search" class="w-5 h-5"></i>
                 </button>
 
-                <a href="?page=cart" class="relative p-2.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200 group">
+                <a href="?page=cart" class="relative p-2.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200 group" aria-label="Shopping cart">
                     <i data-lucide="shopping-cart" class="w-5 h-5 group-hover:scale-110 transition-transform duration-200"></i>
                     <span class="cart-badge hidden absolute -top-1 -right-1 bg-gradient-to-r from-primary-600 to-primary-700 text-white text-[10px] font-bold min-w-[18px] h-[18px] flex items-center justify-center rounded-full shadow-sm ring-2 ring-white">0</span>
                 </a>
 
-                <a href="?page=profile" class="hidden sm:block relative p-2.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200">
+                <a href="?page=profile" class="hidden sm:block relative p-2.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200" aria-label="User profile">
                     <i data-lucide="user" class="w-5 h-5"></i>
                 </a>
 

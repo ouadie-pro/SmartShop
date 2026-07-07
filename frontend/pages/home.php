@@ -11,22 +11,21 @@
                     <span class="text-sm text-gray-300">AI-Powered Shopping Experience</span>
                 </div>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
-                    Discover Smart<br/>
-                    <span class="bg-gradient-to-r from-primary-300 to-secondary-400 bg-clip-text text-transparent">Products</span>
-                    Designed for You
+                    Smart Shopping<br/>
+                    <span class="bg-gradient-to-r from-primary-300 to-secondary-400 bg-clip-text text-transparent">Powered by AI</span>
                 </h1>
                 <p class="text-lg text-gray-300 max-w-lg leading-relaxed">
-                    Experience the future of online shopping with AI-powered recommendations, 
-                    smart comparisons, and a seamless checkout experience.
+                    Let our AI assistant help you discover the perfect products with smart recommendations,
+                    real-time price comparisons, and personalized shopping insights.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="?page=shop" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all text-base">
-                        Start Shopping
-                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    <a href="?page=shop" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all text-base group">
+                        Shop Now
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-0.5 transition-transform"></i>
                     </a>
-                    <a href="#featured" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold rounded-xl border border-white/20 transition-all text-base">
-                        <i data-lucide="play-circle" class="w-5 h-5"></i>
-                        Explore Features
+                    <a href="?page=ai-assistant" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold rounded-xl border border-white/20 transition-all text-base">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                        Talk With AI Assistant
                     </a>
                 </div>
                 <div class="flex items-center gap-6 pt-4">
@@ -88,36 +87,39 @@
     </div>
 </section>
 
-<section id="featured" class="py-16 lg:py-24 bg-white">
+<section class="py-16 lg:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12" data-animate="animate-fade-in">
             <span class="inline-flex items-center gap-2 bg-primary-50 text-primary-700 text-sm font-medium px-4 py-1.5 rounded-full mb-4">
                 <i data-lucide="layers" class="w-4 h-4"></i>
                 Shop by Category
             </span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Explore Our Categories</h2>
-            <p class="text-gray-500">Browse through our curated collection of smart products</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Featured Categories</h2>
+            <p class="text-gray-500">Explore our curated collection of smart products across every category</p>
         </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <?php
             $categories = [
-                ['name' => 'Electronics', 'icon' => 'laptop', 'count' => '2,341', 'color' => 'from-primary-500 to-primary-600'],
-                ['name' => 'Fashion', 'icon' => 'shirt', 'count' => '1,892', 'color' => 'from-secondary-500 to-secondary-600'],
-                ['name' => 'Home & Living', 'icon' => 'sofa', 'count' => '1,567', 'color' => 'from-amber-500 to-amber-600'],
-                ['name' => 'Sports & Outdoors', 'icon' => 'trophy', 'count' => '984', 'color' => 'from-rose-500 to-rose-600'],
+                ['name' => 'Electronics', 'icon' => 'laptop', 'count' => '2,341', 'color' => 'from-primary-500 to-primary-600', 'desc' => 'Smart devices & gadgets'],
+                ['name' => 'Fashion', 'icon' => 'shirt', 'count' => '1,892', 'color' => 'from-secondary-500 to-secondary-600', 'desc' => 'Trendy apparel & accessories'],
+                ['name' => 'Home & Living', 'icon' => 'sofa', 'count' => '1,567', 'color' => 'from-amber-500 to-amber-600', 'desc' => 'Furniture & decor'],
+                ['name' => 'Sports & Outdoors', 'icon' => 'trophy', 'count' => '984', 'color' => 'from-rose-500 to-rose-600', 'desc' => 'Gear & equipment'],
+                ['name' => 'Beauty & Health', 'icon' => 'sparkles', 'count' => '756', 'color' => 'from-purple-500 to-purple-600', 'desc' => 'Skincare & wellness'],
+                ['name' => 'Books & Media', 'icon' => 'book-open', 'count' => '623', 'color' => 'from-cyan-500 to-cyan-600', 'desc' => 'Reading & entertainment'],
             ];
             foreach ($categories as $cat):
             ?>
-            <a href="?page=shop&category=<?= strtolower(str_replace(' & ', '-', str_replace(' ', '-', $cat['name']))) ?>" 
-               class="group relative h-64 rounded-2xl overflow-hidden card-hover" data-animate="animate-slide-in-up">
+            <a href="?page=shop&category=<?= strtolower(str_replace(' & ', '-', str_replace(' ', '-', $cat['name']))) ?>"
+               class="group relative h-56 rounded-2xl overflow-hidden card-hover" data-animate="animate-slide-in-up">
                 <div class="absolute inset-0 bg-gradient-to-br <?= $cat['color'] ?> opacity-90"></div>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
                 <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-6">
-                    <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-3 transition-transform">
                         <i data-lucide="<?= $cat['icon'] ?>" class="w-8 h-8"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-1"><?= $cat['name'] ?></h3>
-                    <p class="text-white/70 text-sm"><?= $cat['count'] ?> products</p>
+                    <p class="text-white/70 text-sm"><?= $cat['desc'] ?></p>
+                    <p class="text-white/50 text-xs mt-2"><?= $cat['count'] ?> products</p>
                 </div>
             </a>
             <?php endforeach; ?>
@@ -131,9 +133,10 @@
             <div>
                 <span class="inline-flex items-center gap-2 bg-primary-50 text-primary-700 text-sm font-medium px-4 py-1.5 rounded-full mb-4">
                     <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    Trending Now
+                    AI Recommended
                 </span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">Featured Products</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">Recommended for You</h2>
+                <p class="text-gray-500 mt-2">Handpicked by our AI based on trending products</p>
             </div>
             <a href="?page=shop" class="hidden sm:inline-flex items-center gap-2 text-primary-600 hover:text-primary-700 font-medium text-sm">
                 View All <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -174,69 +177,86 @@
 
 <section class="py-16 lg:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-3 gap-8">
-            <div class="lg:col-span-2 bg-gradient-to-br from-gray-900 via-primary-950 to-gray-900 rounded-3xl p-8 lg:p-12 relative overflow-hidden" data-animate="animate-fade-in">
-                <div class="absolute top-0 right-0 w-64 h-64 bg-primary-500/10 rounded-full blur-3xl"></div>
-                <div class="relative">
-                    <span class="inline-flex items-center gap-2 bg-white/10 text-white text-sm font-medium px-4 py-1.5 rounded-full mb-4">
-                        <i data-lucide="zap" class="w-4 h-4"></i>
-                        AI-Powered
-                    </span>
-                    <h3 class="text-3xl lg:text-4xl font-bold text-white mb-4">Smart Recommendations<br/>Just for You</h3>
-                    <p class="text-gray-400 max-w-lg mb-8">
-                        Our AI analyzes your preferences to recommend products you'll love. 
-                        The more you shop, the smarter it gets.
-                    </p>
-                    <div class="flex flex-wrap gap-4">
-                        <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
-                            <i data-lucide="brain" class="w-5 h-5 text-primary-300"></i>
-                            <span class="text-sm text-gray-300">ML Powered</span>
-                        </div>
-                        <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
-                            <i data-lucide="trending-up" class="w-5 h-5 text-secondary-400"></i>
-                            <span class="text-sm text-gray-300">Real-time Sync</span>
-                        </div>
-                        <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
-                            <i data-lucide="shield" class="w-5 h-5 text-primary-300"></i>
-                            <span class="text-sm text-gray-300">Privacy First</span>
-                        </div>
-                    </div>
+        <div class="text-center max-w-2xl mx-auto mb-12" data-animate="animate-fade-in">
+            <span class="inline-flex items-center gap-2 bg-secondary-50 text-secondary-700 text-sm font-medium px-4 py-1.5 rounded-full mb-4">
+                <i data-lucide="bot" class="w-4 h-4"></i>
+                AI Assistant
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Smarter Shopping with AI</h2>
+            <p class="text-gray-500">Our intelligent assistant transforms every step of your shopping journey</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="group bg-white rounded-2xl border border-gray-100 shadow-soft p-8 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300" data-animate="animate-slide-in-up">
+                <div class="w-14 h-14 bg-gradient-to-br from-primary-50 to-primary-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                    <i data-lucide="sparkles" class="w-7 h-7 text-primary-600"></i>
                 </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Product Recommendations</h3>
+                <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                    Our AI analyzes your browsing history, preferences, and purchase patterns to suggest 
+                    products tailored specifically to your taste and needs.
+                </p>
+                <ul class="space-y-2">
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-secondary-500 mt-0.5 flex-shrink-0"></i>
+                        Personalized product matches
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-secondary-500 mt-0.5 flex-shrink-0"></i>
+                        Real-time price comparison
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-secondary-500 mt-0.5 flex-shrink-0"></i>
+                        Trending item alerts
+                    </li>
+                </ul>
             </div>
-            <div class="space-y-6" data-animate="animate-slide-in-up">
-                <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-soft">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 bg-secondary-50 rounded-xl flex items-center justify-center">
-                            <i data-lucide="truck" class="w-6 h-6 text-secondary-600"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900">Free Shipping</h4>
-                            <p class="text-sm text-gray-500">On orders over $100</p>
-                        </div>
-                    </div>
+            <div class="group bg-white rounded-2xl border border-gray-100 shadow-soft p-8 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300" data-animate="animate-slide-in-up">
+                <div class="w-14 h-14 bg-gradient-to-br from-secondary-50 to-secondary-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                    <i data-lucide="message-circle" class="w-7 h-7 text-secondary-600"></i>
                 </div>
-                <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-soft">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 bg-primary-50 rounded-xl flex items-center justify-center">
-                            <i data-lucide="refresh-cw" class="w-6 h-6 text-primary-600"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900">Easy Returns</h4>
-                            <p class="text-sm text-gray-500">30-day return policy</p>
-                        </div>
-                    </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Customer Support Chatbot</h3>
+                <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                    Get instant answers to your questions 24/7. Our chatbot handles orders, returns, 
+                    product inquiries, and more with human-like understanding.
+                </p>
+                <ul class="space-y-2">
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-secondary-500 mt-0.5 flex-shrink-0"></i>
+                        24/7 instant support
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-secondary-500 mt-0.5 flex-shrink-0"></i>
+                        Order tracking assistance
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-secondary-500 mt-0.5 flex-shrink-0"></i>
+                        Smart issue resolution
+                    </li>
+                </ul>
+            </div>
+            <div class="group bg-white rounded-2xl border border-gray-100 shadow-soft p-8 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300" data-animate="animate-slide-in-up">
+                <div class="w-14 h-14 bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                    <i data-lucide="zap" class="w-7 h-7 text-amber-600"></i>
                 </div>
-                <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-soft">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center">
-                            <i data-lucide="headphones" class="w-6 h-6 text-amber-600"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900">24/7 Support</h4>
-                            <p class="text-sm text-gray-500">AI-powered assistance</p>
-                        </div>
-                    </div>
-                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Smart Shopping Experience</h3>
+                <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                    From intelligent search to automated checkout, every part of your shopping 
+                    journey is optimized by AI for speed and convenience.
+                </p>
+                <ul class="space-y-2">
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-secondary-500 mt-0.5 flex-shrink-0"></i>
+                        AI-powered search & filters
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-secondary-500 mt-0.5 flex-shrink-0"></i>
+                        One-click smart checkout
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-secondary-500 mt-0.5 flex-shrink-0"></i>
+                        Visual product discovery
+                    </li>
+                </ul>
             </div>
         </div>
     </div>
@@ -245,22 +265,23 @@
 <section class="py-16 lg:py-24 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12" data-animate="animate-fade-in">
-            <span class="inline-flex items-center gap-2 bg-secondary-50 text-secondary-700 text-sm font-medium px-4 py-1.5 rounded-full mb-4">
+            <span class="inline-flex items-center gap-2 bg-primary-50 text-primary-700 text-sm font-medium px-4 py-1.5 rounded-full mb-4">
                 <i data-lucide="message-square-quote" class="w-4 h-4"></i>
                 Testimonials
             </span>
             <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What Our Customers Say</h2>
+            <p class="text-gray-500">Join thousands of satisfied smart shoppers</p>
         </div>
         <div class="grid md:grid-cols-3 gap-6">
             <?php
             $testimonials = [
-                ['name' => 'Sarah Johnson', 'role' => 'Tech Enthusiast', 'text' => 'The AI recommendations are spot-on! Found exactly what I needed in seconds.', 'rating' => 5, 'avatar' => 'SJ', 'color' => 'from-primary-400 to-primary-600'],
-                ['name' => 'Michael Chen', 'role' => 'Online Shopper', 'text' => 'Best shopping experience I\'ve ever had. The checkout flow is incredibly smooth.', 'rating' => 5, 'avatar' => 'MC', 'color' => 'from-secondary-400 to-secondary-600'],
-                ['name' => 'Emily Rodriguez', 'role' => 'Fashion Blogger', 'text' => 'Love the smart comparison feature. It saves me hours of browsing every week!', 'rating' => 5, 'avatar' => 'ER', 'color' => 'from-amber-400 to-amber-600'],
+                ['name' => 'Sarah Johnson', 'role' => 'Tech Enthusiast', 'text' => 'The AI recommendations are spot-on! Found exactly what I needed in seconds. The chatbot helped me compare prices across multiple brands effortlessly.', 'rating' => 5, 'avatar' => 'SJ', 'color' => 'from-primary-400 to-primary-600'],
+                ['name' => 'Michael Chen', 'role' => 'Online Shopper', 'text' => 'Best shopping experience I\'ve ever had. The AI assistant guided me through the entire purchase and the checkout flow is incredibly smooth.', 'rating' => 5, 'avatar' => 'MC', 'color' => 'from-secondary-400 to-secondary-600'],
+                ['name' => 'Emily Rodriguez', 'role' => 'Fashion Blogger', 'text' => 'Love the smart comparison feature. It saves me hours of browsing every week! The personalized style recommendations are uncannily accurate.', 'rating' => 5, 'avatar' => 'ER', 'color' => 'from-amber-400 to-amber-600'],
             ];
             foreach ($testimonials as $t):
             ?>
-            <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-soft" data-animate="animate-slide-in-up">
+            <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-soft hover:shadow-elevated transition-all duration-300" data-animate="animate-slide-in-up">
                 <div class="flex items-center gap-1 mb-4">
                     <?php for ($i = 0; $i < 5; $i++): ?>
                         <i data-lucide="star" class="w-4 h-4 <?= $i < $t['rating'] ? 'text-amber-400 fill-current' : 'text-gray-200' ?>"></i>
@@ -286,19 +307,26 @@
     <div class="absolute inset-0 opacity-10">
         <div class="absolute top-0 left-1/4 w-96 h-96 bg-secondary-400 rounded-full blur-3xl"></div>
     </div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="max-w-2xl mx-auto" data-animate="animate-fade-in">
-            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Ready to Transform Your Shopping?</h2>
-            <p class="text-primary-200 mb-8">Join thousands of smart shoppers experiencing AI-powered e-commerce.</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="?page=register" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-primary-700 font-semibold rounded-xl hover:bg-gray-100 transition-all shadow-lg text-base">
-                    Create Free Account
-                    <i data-lucide="user-plus" class="w-5 h-5"></i>
-                </a>
-                <a href="?page=shop" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold rounded-xl border border-white/20 transition-all text-base">
-                    Browse Products
-                </a>
-            </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center" data-animate="animate-fade-in">
+            <span class="inline-flex items-center gap-2 bg-white/10 text-white text-sm font-medium px-4 py-1.5 rounded-full mb-4">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                Stay Connected
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Get 10% Off Your First Order</h2>
+            <p class="text-primary-200 mb-8">Subscribe to our newsletter and receive exclusive deals, AI-curated product picks, and early access to new arrivals.</p>
+            <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" onsubmit="event.preventDefault(); alert('Thanks for subscribing!');">
+                <div class="flex-1 relative">
+                    <i data-lucide="mail" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-primary-300"></i>
+                    <input type="email" required placeholder="Enter your email address"
+                           class="w-full pl-10 pr-4 py-3.5 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-sm text-white placeholder-primary-300 focus:outline-none focus:border-white/40 focus:ring-2 focus:ring-white/20 transition-all">
+                </div>
+                <button type="submit"
+                        class="px-8 py-3.5 bg-white text-primary-700 font-semibold rounded-xl hover:bg-gray-100 hover:shadow-lg transition-all text-sm whitespace-nowrap">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-primary-300 text-xs mt-4">No spam, ever. Unsubscribe anytime.</p>
         </div>
     </div>
 </section>

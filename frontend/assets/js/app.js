@@ -53,11 +53,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!container) return;
 
             container.querySelectorAll('[data-tab]').forEach((t) => {
-                t.classList.remove('text-indigo-600', 'border-indigo-600');
+                t.classList.remove('text-primary-600', 'border-primary-600');
                 t.classList.add('text-gray-500', 'border-transparent');
             });
             tab.classList.remove('text-gray-500', 'border-transparent');
-            tab.classList.add('text-indigo-600', 'border-indigo-600');
+            tab.classList.add('text-primary-600', 'border-primary-600');
 
             container.querySelectorAll('[data-tab-content]').forEach((c) => {
                 c.classList.add('hidden');
@@ -83,14 +83,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const originalHtml = this.innerHTML;
             this.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i> Added';
             this.disabled = true;
-            this.classList.remove('hover:bg-indigo-700');
+            this.classList.remove('hover:bg-primary-700');
             this.classList.add('bg-emerald-600', 'cursor-default');
             lucide.createIcons();
 
             setTimeout(() => {
                 this.innerHTML = originalHtml;
                 this.disabled = false;
-                this.classList.add('hover:bg-indigo-700');
+                this.classList.add('hover:bg-primary-700');
                 this.classList.remove('bg-emerald-600', 'cursor-default');
                 lucide.createIcons();
             }, 2000);
