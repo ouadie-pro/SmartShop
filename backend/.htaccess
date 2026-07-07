@@ -1,0 +1,8 @@
+RewriteEngine On
+RewriteRule ^api/(.*)$ api/$1 [QSA,L]
+RewriteRule ^(.*)$ api/$1 [QSA,L]
+
+# Security
+<FilesMatch "\.(env|json|lock|md)$">
+    Deny from all
+</FilesMatch>

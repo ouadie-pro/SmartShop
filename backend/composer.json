@@ -1,0 +1,21 @@
+{
+    "name": "smartshop/backend",
+    "description": "SmartShop E-Commerce Backend API",
+    "type": "project",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "SmartShop\\": "app/"
+        }
+    },
+    "scripts": {
+        "migrate": "php migrations/migrate.php"
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    }
+}
