@@ -1,3 +1,12 @@
+<?php
+if (!class_exists('Helpers')) {
+    class Helpers {
+        public static function formatCurrency($amount) {
+            return '$' . number_format($amount, 2);
+        }
+    }
+}
+?>
 <div class="group bg-white rounded-2xl border border-gray-100 overflow-hidden card-hover">
     <div class="product-image-container aspect-square bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center relative">
         <i data-lucide="<?= $icon ?? 'package' ?>" class="w-16 h-16 text-gray-300 group-hover:text-primary-400 transition-colors"></i>
@@ -42,11 +51,3 @@
     </div>
 </div>
 
-<?php
-// Helper function for PHP-side currency formatting
-class Helpers {
-    public static function formatCurrency($amount) {
-        return '$' . number_format($amount, 2);
-    }
-}
-?>
